@@ -13,7 +13,7 @@ const products:Product[] = [
   {id:5,name:"Soft Cotton Throw",category:"Home & Living",price:2190,image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=85"},
   {id:6,name:"Minimal Desk Journal",category:"Stationery",price:450,image:"https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=900&q=85"}
 ];
-const categories=[{name:"Home & Living",image:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&q=80"},{name:"Accessories",image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=80"},{name:"Wellness",image:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700&q=80"},{name:"Stationery",image:"https://images.unsplash.com/photo-1455390582262-044c(dead)"}];
+const categories=[{name:"Home & Living",image:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&q=80"},{name:"Accessories",image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=80"},{name:"Wellness",image:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700&q=80"},{name:"Stationery",image:"https://images.unsplash.com/photo-1455390582262-044cdead?auto=format&fit=crop&w=700&q=80"}];
 
 export default function Home(){
   const [cart,setCart]=useState<Record<number,number>>({});
