@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Search, ShoppingBag, X } from "lucide-react";
 
-type Product = { id:string; name:string; category:string; price:number; image:string; tag?:string };
+type Product = { id:string|number; name:string; category:string; price:number; image:string; tag?:string };
 const demoProducts:Product[] = [
   {id:1,name:"Everyday Ceramic Cup",category:"Home & Living",price:690,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=900&q=85",tag:"Bestseller"},
   {id:2,name:"Linen Market Tote",category:"Accessories",price:1250,image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900&q=85"},
@@ -25,7 +25,7 @@ export default function Home(){
   const filtered=useMemo(()=>catalog.filter(p=>(active==="All"||p.category===active)&&p.name.toLowerCase().includes(query.toLowerCase())),[active,query]);
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
   const total=catalog.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
-  const add=(id:string)=>{setCart(c=>({...c,[id]:(c[id]||0)+1}));setNotice("Added to your bag");setTimeout(()=>setNotice(""),1800)};
+  const add=(id:string|number)=>{setCart(c=>({...c,[id]:(c[id]||0)+1}));setNotice("Added to your bag");setTimeout(()=>setNotice(""),1800)};
   return <main>
     <div className="topline">COMPLIMENTARY DELIVERY ON ORDERS OVER ৳3,000 · MADE FOR EVERYDAY LIVING</div>
     <header className="wrap nav"><a className="brand" href="#">lion<span>house</span>.</a><nav className="navlinks"><a href="#shop">Shop all</a><a href="#categories">Collections</a><a href="#story">Our story</a></nav><div className="navtools"><button className="iconbtn" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={18}/></button><button className="iconbtn" onClick={()=>setCartOpen(true)}><ShoppingBag size={18}/> Bag ({count})</button></div></header>
