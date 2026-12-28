@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       data: {
         name, slug, description: String(body.description || ""), price, stock,
         status: body.status === "DRAFT" ? "DRAFT" : "ACTIVE",
-        featured: Boolean(body.featured), images: Array.isArray(body.images) ? body.images.map(String).slice(0, 8) : []
+        featured: Boolean(body.featured), images: Array.isArray(body.images) ? body.images.map(String).slice(0, 8) : [], categoryId: body.categoryId || null
       }
     });
     return NextResponse.json({ product }, { status: 201 });
