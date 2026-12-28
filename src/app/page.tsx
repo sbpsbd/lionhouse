@@ -16,12 +16,18 @@ const demoProducts:Product[] = [
 const categories=[{name:"Home & Living",image:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&q=80"},{name:"Accessories",image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=80"},{name:"Wellness",image:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700&q=80"},{name:"Stationery",image:"https://images.unsplash.com/photo-1455390582262-044cdead?auto=format&fit=crop&w=700&q=80"}];
 
 export default function Home(){
-  const [cart,setCart]=useState<Record<string,number>>({});\n  const [catalog,setCatalog]=useState<Product[]>(demoProducts);\n  useEffect(()=>{fetch("/api/products").then(r=>r.ok?r.json():null).then(d=>{if(d?.products?.length)setCatalog(d.products.map((p:any)=>({id:p.id,name:p.name,category:p.category?.name||"Collection",price:Number(p.price),image:p.images?.[0]||demoProducts[0].image,tag:p.featured?"Featured":undefined}))) }).catch(()=>{});},[]);
+  const [cart,setCart]=useState<Record<string,number>>({});
+  const [catalog,setCatalog]=useState<Product[]>(demoProducts);
+  useEffect(()=>{fetch("/api/products").then(r=>r.ok?r.json():null).then(d=>{if(d?.products?.length)setCatalog(d.products.map((p:any)=>({id:p.id,name:p.name,category:p.category?.name||"Collection",price:Number(p.price),image:p.images?.[0]||demoProducts[0].image,tag:p.featured?"Featured":undefined}))) }).catch(()=>{});},[]);
   const [cartOpen,setCartOpen]=useState(false);
   const [searchOpen,setSearchOpen]=useState(false);
   const [query,setQuery]=useState("");
   const [active,setActive]=useState("All");
-  const [notice,setNotice]=useState("");\n  const [checkoutOpen,setCheckoutOpen]=useState(false);\n  const [buyer,setBuyer]=useState({name:"",phone:"",address:""});\n  const [checkoutBusy,setCheckoutBusy]=useState(false);\n  const [checkoutError,setCheckoutError]=useState("");
+  const [notice,setNotice]=useState("");
+  const [checkoutOpen,setCheckoutOpen]=useState(false);
+  const [buyer,setBuyer]=useState({name:"",phone:"",address:""});
+  const [checkoutBusy,setCheckoutBusy]=useState(false);
+  const [checkoutError,setCheckoutError]=useState("");
   const filtered=useMemo(()=>catalog.filter(p=>(active==="All"||p.category===active)&&p.name.toLowerCase().includes(query.toLowerCase())),[active,query]);
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
   const total=catalog.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
