@@ -17,7 +17,8 @@ const demoCategories=[{name:"Home & Living",image:"https://images.unsplash.com/p
 
 export default function Home(){
   const [cart,setCart]=useState<Record<string,number>>({});
-  const [catalog,setCatalog]=useState<Product[]>(demoProducts);\n  const [collections,setCollections]=useState(demoCategories);
+  const [catalog,setCatalog]=useState<Product[]>(demoProducts);
+  const [collections,setCollections]=useState(demoCategories);
   useEffect(()=>{fetch("/api/categories").then(r=>r.ok?r.json():null).then(d=>{if(d?.categories?.length)setCollections(d.categories.map((c:any,i:number)=>({name:c.name,image:c.image||demoCategories[i%demoCategories.length].image,slug:c.slug}))) }).catch(()=>{});fetch("/api/products").then(r=>r.ok?r.json():null).then(d=>{if(d?.products?.length)setCatalog(d.products.map((p:any)=>({id:p.id,name:p.name,category:p.category?.name||"Collection",price:Number(p.price),image:p.images?.[0]||demoProducts[0].image,tag:p.featured?"Featured":undefined}))) }).catch(()=>{});},[]);
   const [cartOpen,setCartOpen]=useState(false);
   const [searchOpen,setSearchOpen]=useState(false);
