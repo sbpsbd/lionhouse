@@ -6,8 +6,16 @@ export async function PATCH(request: Request, context: Context) {
     const { id } = await context.params;
     const body = await request.json();
     const data: Record<string, unknown> = {};
-    if (body.name !== undefined) data.name = String(body.name).trim();
-    if (body.slug !== undefined) data.slug = String(body.slug).trim();
+    if (body.name !== undefined) {
+      const name = String(body.name).trim();
+      if (name.length < 2) return NextResponse.json({ error: "Category name is too short." }, { status: 400 });
+      data.name = name;
+    }
+    if (body.slug !== undefined || body.name !== undefined) {
+      const source = String(body.slug || body.name || "").trim();
+      data.slug = source.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      if (!data.slug) return NextResponse.json({ error: "Enter a valid category slug or name." }, { status: 400 });
+    }
     if (body.description !== undefined) data.description = String(body.description);
     if (body.image !== undefined) data.image = body.image ? String(body.image) : null;
     if (body.active !== undefined) data.active = Boolean(body.active);
