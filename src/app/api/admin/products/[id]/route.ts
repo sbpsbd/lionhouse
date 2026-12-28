@@ -12,7 +12,11 @@ export async function PATCH(request: Request, context: Context) {
       if (name.length < 2) return NextResponse.json({ error: "Product name is too short." }, { status: 400 });
       data.name = name;
     }
-    if (body.slug !== undefined || body.name !== undefined) {\n      const source = String(body.slug || body.name || "").trim();\n      data.slug = source.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");\n      if (!data.slug) return NextResponse.json({ error: "Enter a valid product slug or name." }, { status: 400 });\n    }
+    if (body.slug !== undefined || body.name !== undefined) {
+      const source = String(body.slug || body.name || "").trim();
+      data.slug = source.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      if (!data.slug) return NextResponse.json({ error: "Enter a valid product slug or name." }, { status: 400 });
+    }
     if (body.description !== undefined) data.description = String(body.description);
     if (body.price !== undefined) {
       const price = Number(body.price);
