@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === "/admin/login") return NextResponse.next();
+  if (request.nextUrl.pathname === "/admin/login" || request.nextUrl.pathname === "/api/admin/login") return NextResponse.next();
   const secret = process.env.ADMIN_SESSION_SECRET;
   const session = request.cookies.get("lionhouse_admin")?.value;
   if (!secret || !session || session !== secret) {
