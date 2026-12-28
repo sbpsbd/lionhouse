@@ -7,10 +7,10 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum ProductStatus { DRAFT ACTIVE ARCHIVED }
-enum OrderStatus { PENDING CONFIRMED PROCESSING SHIPPED DELIVERED CANCELLED }
-enum PaymentMethod { COD BKASH NAGAD CARD }
-enum PaymentStatus { UNPAID PENDING PAID FAILED REFUNDED }
+enum ProductStatus {\n  DRAFT\n  ACTIVE\n  ARCHIVED\n}
+enum OrderStatus {\n  PENDING\n  CONFIRMED\n  PROCESSING\n  SHIPPED\n  DELIVERED\n  CANCELLED\n}
+enum PaymentMethod {\n  COD\n  BKASH\n  NAGAD\n  CARD\n}
+enum PaymentStatus {\n  UNPAID\n  PENDING\n  PAID\n  FAILED\n  REFUNDED\n}
 
 model Category {
   id          String    @id @default(cuid())
