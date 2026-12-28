@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Search, ShoppingBag, X } from "lucide-react";
 
-type Product = { id:number; name:string; category:string; price:number; image:string; tag?:string };
-const products:Product[] = [
+type Product = { id:string; name:string; category:string; price:number; image:string; tag?:string };
+const demoProducts:Product[] = [
   {id:1,name:"Everyday Ceramic Cup",category:"Home & Living",price:690,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=900&q=85",tag:"Bestseller"},
   {id:2,name:"Linen Market Tote",category:"Accessories",price:1250,image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900&q=85"},
   {id:3,name:"Botanical Care Set",category:"Wellness",price:980,image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900&q=85",tag:"New"},
@@ -16,15 +16,15 @@ const products:Product[] = [
 const categories=[{name:"Home & Living",image:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&q=80"},{name:"Accessories",image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=80"},{name:"Wellness",image:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700&q=80"},{name:"Stationery",image:"https://images.unsplash.com/photo-1455390582262-044cdead?auto=format&fit=crop&w=700&q=80"}];
 
 export default function Home(){
-  const [cart,setCart]=useState<Record<number,number>>({});
+  const [cart,setCart]=useState<Record<string,number>>({});\n  const [catalog,setCatalog]=useState<Product[]>(demoProducts);\n  useEffect(()=>{fetch("/api/products").then(r=>r.ok?r.json():null).then(d=>{if(d?.products?.length)setCatalog(d.products.map((p:any)=>({id:p.id,name:p.name,category:p.category?.name||"Collection",price:Number(p.price),image:p.images?.[0]||demoProducts[0].image,tag:p.featured?"Featured":undefined}))) }).catch(()=>{});},[]);
   const [cartOpen,setCartOpen]=useState(false);
   const [searchOpen,setSearchOpen]=useState(false);
   const [query,setQuery]=useState("");
   const [active,setActive]=useState("All");
   const [notice,setNotice]=useState("");
-  const filtered=useMemo(()=>products.filter(p=>(active==="All"||p.category===active)&&p.name.toLowerCase().includes(query.toLowerCase())),[active,query]);
+  const filtered=useMemo(()=>catalog.filter(p=>(active==="All"||p.category===active)&&p.name.toLowerCase().includes(query.toLowerCase())),[active,query]);
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
-  const total=products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
+  const total=catalog.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
   const add=(id:number)=>{setCart(c=>({...c,[id]:(c[id]||0)+1}));setNotice("Added to your bag");setTimeout(()=>setNotice(""),1800)};
   return <main>
     <div className="topline">COMPLIMENTARY DELIVERY ON ORDERS OVER ৳3,000 · MADE FOR EVERYDAY LIVING</div>
@@ -37,6 +37,6 @@ export default function Home(){
     <section className="wrap newsletter"><div className="eyebrow">A note from us</div><h2>Good things, occasionally.</h2><p>New arrivals, thoughtful finds and the occasional little surprise.</p><form className="newsletterform" onSubmit={e=>{e.preventDefault();setNotice("Thanks for joining the Lionhouse list!")}}><input type="email" placeholder="Your email address" required/><button>COUNT ME IN</button></form></section>
     <footer className="footer"><div className="wrap footerinner"><div><div className="brand">lionhouse.</div><p>Thoughtful finds for everyday living.</p></div><div style={{fontSize:12,display:"flex",gap:20}}><a href="#shop">Shop</a><a href="#story">About</a><a href="mailto:hello@lionhouse.store">Contact</a></div><p>© 2026 Lionhouse. All rights reserved.</p></div></footer>
     {notice&&<div style={{position:"fixed",bottom:24,left:"50%",transform:"translateX(-50%)",background:"#173e31",color:"white",padding:"13px 20px",zIndex:30,fontSize:13}}>{notice}</div>}
-    {cartOpen&&<div className="cartpanel" onClick={()=>setCartOpen(false)}><aside className="cartbox" onClick={e=>e.stopPropagation()}><div className="carthead"><strong style={{font:"26px Georgia"}}>Your bag ({count})</strong><button className="iconbtn" onClick={()=>setCartOpen(false)}><X/></button></div>{count===0?<div className="empty">Your bag is waiting for something good.</div>:products.filter(p=>cart[p.id]).map(p=><div className="cartline" key={p.id}><div><strong>{p.name}</strong><div style={{color:"var(--muted)",marginTop:6}}>৳{p.price.toLocaleString("en-BD")} × {cart[p.id]}</div><div style={{display:"flex",gap:12,marginTop:9}}><button onClick={()=>setCart(c=>({...c,[p.id]:Math.max(0,c[p.id]-1)}))}>−</button><button onClick={()=>add(p.id)}>+</button><button onClick={()=>setCart(c=>({...c,[p.id]:0}))}>Remove</button></div></div><b>৳{(p.price*cart[p.id]).toLocaleString("en-BD")}</b></div>)}{count>0&&<><div className="carttotal"><span>Subtotal</span><span>৳{total.toLocaleString("en-BD")}</span></div><p style={{fontSize:11,color:"var(--muted)"}}>Shipping is calculated at checkout.</p><button className="primary" style={{width:"100%",justifyContent:"center"}} onClick={()=>setNotice("Checkout API will be connected in the next build.")}>Continue to checkout <ArrowRight size={15}/></button></>}</aside></div>}
+    {cartOpen&&<div className="cartpanel" onClick={()=>setCartOpen(false)}><aside className="cartbox" onClick={e=>e.stopPropagation()}><div className="carthead"><strong style={{font:"26px Georgia"}}>Your bag ({count})</strong><button className="iconbtn" onClick={()=>setCartOpen(false)}><X/></button></div>{count===0?<div className="empty">Your bag is waiting for something good.</div>:catalog.filter(p=>cart[p.id]).map(p=><div className="cartline" key={p.id}><div><strong>{p.name}</strong><div style={{color:"var(--muted)",marginTop:6}}>৳{p.price.toLocaleString("en-BD")} × {cart[p.id]}</div><div style={{display:"flex",gap:12,marginTop:9}}><button onClick={()=>setCart(c=>({...c,[p.id]:Math.max(0,c[p.id]-1)}))}>−</button><button onClick={()=>add(p.id)}>+</button><button onClick={()=>setCart(c=>({...c,[p.id]:0}))}>Remove</button></div></div><b>৳{(p.price*cart[p.id]).toLocaleString("en-BD")}</b></div>)}{count>0&&<><div className="carttotal"><span>Subtotal</span><span>৳{total.toLocaleString("en-BD")}</span></div><p style={{fontSize:11,color:"var(--muted)"}}>Shipping is calculated at checkout.</p><button className="primary" style={{width:"100%",justifyContent:"center"}} onClick={()=>setNotice("Checkout API will be connected in the next build.")}>Continue to checkout <ArrowRight size={15}/></button></>}</aside></div>}
   </main>;
 }
