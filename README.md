@@ -14,7 +14,8 @@ Independent e-commerce platform inspired by modern storefront experiences.
 2. Copy `.env.example` to `.env` and set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and a long random `ADMIN_SESSION_SECRET`.
 3. Install dependencies: `npm install`
 4. Generate Prisma client: `npm run db:generate`
-5. Apply schema: `npm run db:push`\n6. Load sample catalog: `npm run db:seed`
+5. Apply schema: `npm run db:push`
+6. Load sample catalog: `npm run db:seed`
 7. Start: `npm run dev`
 
 ## Deployment
