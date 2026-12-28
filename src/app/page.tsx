@@ -28,7 +28,7 @@ export default function Home(){
   const [buyer,setBuyer]=useState({name:"",phone:"",address:""});
   const [checkoutBusy,setCheckoutBusy]=useState(false);
   const [checkoutError,setCheckoutError]=useState("");
-  const filtered=useMemo(()=>catalog.filter(p=>(active==="All"||p.category===active)&&p.name.toLowerCase().includes(query.toLowerCase())),[active,query]);
+  const filtered=useMemo(()=>catalog.filter(p=>(active==="All"||p.category===active)&&p.name.toLowerCase().includes(query.toLowerCase())),[active,query,catalog]);
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
   const total=catalog.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
   const add=(id:string|number)=>{setCart(c=>({...c,[id]:(c[id]||0)+1}));setNotice("Added to your bag");setTimeout(()=>setNotice(""),1800)};
