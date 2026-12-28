@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
+export default async function AdminHome(){
+  let productCount=0,orderCount=0,pendingCount=0,recent:any[]=[];
+  try{
+    [productCount,orderCount,pendingCount,recent]=await Promise.all([
+      prisma.product.count(),prisma.order.count(),prisma.order.count({where:{status:"PENDING"}}),
+      prisma.order.findMany({take:6,orderBy:{createdAt:"desc"},include:{customer:true}})
+    ]);
+  }catch{}
+  return <main className="adminbody"><header className="adminnav"><span className="brand">lionhouse.</span><Link href="/" style={{color:"white",fontSize:12}}>View storefront ↗</Link></header><div className="admincontent"><div className="eyebrow">Store management</div><h1 style={{font:"42px Georgia",fontWeight:400}}>Good morning.</h1><p style={{color:"var(--muted)",fontSize:13}}>Your store at a glance.</p><div className="stats"><div className="stat"><span className="eyebrow">Products</span><b>{productCount}</b><small>In your catalog</small></div><div className="stat"><span className="eyebrow">Orders</span><b>{orderCount}</b><small>All-time orders</small></div><div className="stat"><span className="eyebrow">Needs attention</span><b>{pendingCount}</b><small>Pending orders</small></div></div><section className="admincard"><h2>Recent orders</h2>{recent.length===0?<p style={{color:"var(--muted)",fontSize:13}}>No orders yet. Once checkout is connected, new orders will appear here.</p>:recent.map(o=><div className="adminrow" key={o.id}><span><b>{o.orderNumber}</b><br/><small>{o.customer.name}</small></span><span>{o.status}</span><b>৳{Number(o.total).toLocaleString("en-BD")}</b></div>)}</section><section className="admincard"><h2>Store setup</h2><div className="adminrow"><span>Product catalog API</span><b>Ready</b></div><div className="adminrow"><span>PostgreSQL connection</span><b>{productCount+orderCount>=0?"Check database config":"—"}</b></div><div className="adminrow"><span>Checkout & payment integration</span><b>Next phase</b></div></section></div></main>
+}
